@@ -1,0 +1,146 @@
+# MCB Moderation Bot Configuration Example
+# Copy this file to config.yml and replace the placeholder values with your actual values
+
+# Database Settings
+database:
+  uri: mongodb+srv://username:password@cluster.mongodb.net/database?retryWrites=true&w=majority&appName=YourApp  # Replace with your MongoDB Atlas URI
+
+# Bot Settings
+bot:
+  token: YOUR_BOT_TOKEN_HERE  # Replace with your bot token from Discord Developer Portal
+  clientId: "YOUR_CLIENT_ID_HERE"  # Replace with your bot's client ID
+  guildId: "YOUR_GUILD_ID_HERE"  # Replace with your Discord server's guild ID
+
+# Warning Settings
+warnings:
+  maxWarnings: 3  # Maximum number of warnings before action is taken
+  warningExpirationDays: 7  # Number of days before warnings expire
+  logThreadId: "YOUR_WARNING_LOG_THREAD_ID"  # Warning log thread ID
+  muteSettings:
+    duration: 24  # Duration of mute in hours when max warnings reached
+    roleId: "YOUR_MUTE_ROLE_ID"  # Replace with your mute role ID
+  reasons:
+    - 
+      title: "Advertising"
+      description: "You are only allowed to advertise in #looking-to-play or use /ad"
+      emoji: "📢"
+    - 
+      title: "NSFW Content"
+      description: "Inappropriate or explicit content"
+      emoji: "🔞"
+    - 
+      title: "Self-Promotion"
+      description: "Unauthorized advertising or promotion"
+      emoji: "📢"
+    - 
+      title: "Offensive Language"
+      description: "Use of inappropriate or offensive language"
+      emoji: "🚫"
+    - 
+      title: "Other"
+      description: "Custom warning reason"
+      emoji: "❓"
+
+# Ban Settings
+ban:
+  logThreadId: "YOUR_BAN_LOG_THREAD_ID"  # Replace with your ban log thread ID (can be same as warning log thread)
+  reasons:
+    - 
+      title: "Severe Harassment"
+      description: "Repeated or severe harassment of other users"
+      emoji: "⚠️"
+    - 
+      title: "Malicious Behavior"
+      description: "Intentional disruption or harm to the server"
+      emoji: "💢"
+    - 
+      title: "Ban Evasion"
+      description: "Attempting to bypass a previous ban"
+      emoji: "🚫"
+    - 
+      title: "Illegal Content"
+      description: "Sharing or promoting illegal content"
+      emoji: "⚖️"
+    - 
+      title: "Extreme Toxicity"
+      description: "Extremely toxic behavior affecting the community"
+      emoji: "☢️"
+    - 
+      title: "Other"
+      description: "Custom ban reason"
+      emoji: "❓"
+
+# Mute Settings
+mute:
+  logThreadId: "YOUR_MUTE_LOG_THREAD_ID"  # Replace with your mute log thread ID (can be same as warning log thread)
+  roleId: "YOUR_MUTE_ROLE_ID"  # Replace with your mute role ID
+  defaultDuration: 24  # Default mute duration in hours
+  reasons:
+    - 
+      title: "Spam"
+      description: "Excessive or repetitive messages that disrupt chat"
+      emoji: "🔁"
+    - 
+      title: "Harassment"
+      description: "Targeted negative behavior towards other users"
+      emoji: "⚠️"
+    - 
+      title: "NSFW Content"
+      description: "Inappropriate or explicit content"
+      emoji: "🔞"
+    - 
+      title: "Self-Promotion"
+      description: "Unauthorized advertising or promotion"
+      emoji: "📢"
+    - 
+      title: "Offensive Language"
+      description: "Use of inappropriate or offensive language"
+      emoji: "🚫"
+    - 
+      title: "Other"
+      description: "Custom mute reason"
+      emoji: "❓"
+
+# Anti-Hoist Settings
+antiHoist:
+  enabled: true  # Enable or disable anti-hoist feature
+  logThreadId: "YOUR_ANTI_HOIST_LOG_THREAD_ID"  # Replace with your anti-hoist log thread ID
+  prefix: "!"  # Character to add before hoisted names
+  exemptRoles:  # Roles that are exempt from anti-hoist
+    - "YOUR_STAFF_ROLE_ID"  # Staff role ID
+  action: "warn"  # Action to take when hoisting is detected (warn, mute, or none)
+  warningReason: "Name Hoisting"  # Reason for warning if action is set to warn
+
+# Anti-Link Settings
+antiLink:
+  enabled: true  # Enable or disable anti-link feature
+  logThreadId: "YOUR_ANTI_LINK_LOG_THREAD_ID"  # Replace with your anti-link log thread ID
+  exemptRoles:  # Roles that are exempt from anti-link
+    - "YOUR_STAFF_ROLE_ID"  # Staff role ID
+  exemptChannels:  # Channels where links are allowed
+    - "YOUR_CHANNEL_ID_HERE"  # Channel ID where links are allowed
+  action: "warn"  # Action to take when links are detected (warn, mute, or none)
+  warningReason: "Unauthorized Link"  # Reason for warning if action is set to warn
+  blockedDomains:  # List of blocked domains
+    - "discord.gg"
+    - "discord.com/invite"
+    - "discordapp.com/invite"
+
+# Role Settings
+roles:
+  staffRoleId: "YOUR_STAFF_ROLE_ID"  # Staff role ID
+
+# ========================================
+# SETUP INSTRUCTIONS:
+# ========================================
+# 1. Copy this file to config.yml
+# 2. Replace all placeholder values with your actual Discord IDs and tokens
+# 3. Get your Bot Token from: https://discord.com/developers/applications
+# 4. Get Discord IDs by enabling Developer Mode in Discord settings
+# 5. Right-click on channels/roles/users to copy their IDs
+# 6. Set up your MongoDB database and get the connection URI
+# 7. Make sure config.yml is in your .gitignore file (it already is!)
+#
+# SECURITY WARNING:
+# Never share your actual config.yml file or commit it to version control!
+# It contains sensitive information like bot tokens and database credentials.
